@@ -1,0 +1,1589 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="pillowfort:mobile-ready" content="portrait">
+  <title>WordSpin</title>
+  <link rel="stylesheet" href="styles.css">
+<script src="https://www.gstatic.com/pillowfort/storage/v1.js" crossorigin="anonymous"></script></head>
+<body>
+  <div id="app-viewport" class="app-viewport">
+    <div id="phone-frame" class="phone-frame">
+      <!-- Unified Persistent Theme-Matched Scenic Backdrop (locked across Home, Gameplay, Victory & Themes) -->
+      <div id="global-theme-backdrop" class="theme-backdrop-layer" aria-hidden="true"></div>
+
+      <!-- Particle VFX Canvas Overlay -->
+      <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+      <!-- ======================== STARTUP LOADING SCREEN (7s) ======================== -->
+      <section id="screen-loading" class="screen screen-loading is-active" aria-label="Loading Screen">
+        <div class="loading-bg-wrap" aria-hidden="true">
+          <img
+            class="loading-beach-bg"
+            src="assets/backgrounds/loading_beach_bg.png"
+            alt=""
+            decoding="async"
+          />
+          <div class="loading-sunbeam-shimmer"></div>
+        </div>
+
+        <div class="loading-content">
+          <!-- Centerpiece 3D Cream & Mint Tilted Letter Tiles Logo: WORD / SPIN -->
+          <div class="loading-logo-wrap" role="img" aria-label="WordSpin">
+            <svg class="loading-logo-svg" viewBox="0 0 420 178" aria-hidden="true">
+              <defs>
+                <linearGradient id="loadCreamFace" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFDF8"/>
+                  <stop offset="56%" stop-color="#FBF0DC"/>
+                  <stop offset="100%" stop-color="#EED8B4"/>
+                </linearGradient>
+                <linearGradient id="loadCreamRim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#D4B589"/>
+                </linearGradient>
+                <linearGradient id="loadCreamBase" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D7BA90"/>
+                  <stop offset="100%" stop-color="#BA9767"/>
+                </linearGradient>
+                <linearGradient id="loadMintFace" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E8FDF7"/>
+                  <stop offset="52%" stop-color="#B1ECE0"/>
+                  <stop offset="100%" stop-color="#83D6C3"/>
+                </linearGradient>
+                <linearGradient id="loadMintRim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#6BBAA8"/>
+                </linearGradient>
+                <linearGradient id="loadMintBase" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#76C2B1"/>
+                  <stop offset="100%" stop-color="#539F8F"/>
+                </linearGradient>
+                <filter id="loadTileShadow" x="-18%" y="-16%" width="136%" height="148%">
+                  <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#5D482D" flood-opacity="0.28"/>
+                </filter>
+                <filter id="loadMintShadow" x="-18%" y="-16%" width="136%" height="148%">
+                  <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#22685B" flood-opacity="0.30"/>
+                </filter>
+              </defs>
+
+              <!-- Floating Sparkles matching reference -->
+              <g class="loading-sparkles">
+                <path class="loading-sparkle sp-1" d="M138 7 Q138 14 145 14 Q138 14 138 21 Q138 14 131 14 Q138 14 138 7 Z" fill="#FFF9E6"/>
+                <path class="loading-sparkle sp-2" d="M56 76 Q56 81 61 81 Q56 81 56 86 Q56 81 51 81 Q56 81 56 76 Z" fill="#FFF9E6"/>
+                <path class="loading-sparkle sp-3" d="M366 74 Q366 80 372 80 Q366 80 366 86 Q366 80 360 80 Q366 80 366 74 Z" fill="#FFF9E6"/>
+                <circle class="loading-sparkle sp-2" cx="44" cy="64" r="2.2" fill="#FFF7DF" opacity="0.9"/>
+                <circle class="loading-sparkle sp-1" cx="352" cy="52" r="2.4" fill="#FFF7DF" opacity="0.88"/>
+              </g>
+
+              <!-- Row 1: W O R D (4 Cream 3D Tilted Tiles) -->
+              <g filter="url(#loadTileShadow)">
+                <g transform="translate(65, 22) rotate(-7 33 33)" class="load-tile-bob lb-1">
+                  <rect y="7" width="66" height="66" rx="14" fill="url(#loadCreamBase)"/>
+                  <rect width="66" height="66" rx="14" fill="url(#loadCreamFace)" stroke="url(#loadCreamRim)" stroke-width="2"/>
+                  <rect x="5" y="4" width="56" height="19" rx="9" fill="rgba(255,255,255,0.72)"/>
+                  <text x="33" y="49" text-anchor="middle" class="loading-tile-letter">W</text>
+                </g>
+                <g transform="translate(139, 25) rotate(3 33 33)" class="load-tile-bob lb-2">
+                  <rect y="7" width="66" height="66" rx="14" fill="url(#loadCreamBase)"/>
+                  <rect width="66" height="66" rx="14" fill="url(#loadCreamFace)" stroke="url(#loadCreamRim)" stroke-width="2"/>
+                  <rect x="5" y="4" width="56" height="19" rx="9" fill="rgba(255,255,255,0.72)"/>
+                  <text x="33" y="49" text-anchor="middle" class="loading-tile-letter">O</text>
+                </g>
+                <g transform="translate(212, 18) rotate(-2 33 33)" class="load-tile-bob lb-3">
+                  <rect y="7" width="66" height="66" rx="14" fill="url(#loadCreamBase)"/>
+                  <rect width="66" height="66" rx="14" fill="url(#loadCreamFace)" stroke="url(#loadCreamRim)" stroke-width="2"/>
+                  <rect x="5" y="4" width="56" height="19" rx="9" fill="rgba(255,255,255,0.72)"/>
+                  <text x="33" y="49" text-anchor="middle" class="loading-tile-letter">R</text>
+                </g>
+                <g transform="translate(284, 24) rotate(7 33 33)" class="load-tile-bob lb-4">
+                  <rect y="7" width="66" height="66" rx="14" fill="url(#loadCreamBase)"/>
+                  <rect width="66" height="66" rx="14" fill="url(#loadCreamFace)" stroke="url(#loadCreamRim)" stroke-width="2"/>
+                  <rect x="5" y="4" width="56" height="19" rx="9" fill="rgba(255,255,255,0.72)"/>
+                  <text x="33" y="49" text-anchor="middle" class="loading-tile-letter">D</text>
+                </g>
+              </g>
+
+              <!-- Row 2: S P I N (4 Mint-Aqua 3D Tilted Tiles) -->
+              <g filter="url(#loadMintShadow)">
+                <g transform="translate(65, 97) rotate(-6 33 33)" class="load-tile-bob lb-1">
+                  <rect y="7" width="66" height="66" rx="14" fill="url(#loadMintBase)"/>
+                  <rect width="66" height="66" rx="14" fill="url(#loadMintFace)" stroke="url(#loadMintRim)" stroke-width="2"/>
+                  <rect x="5" y="4" width="56" height="19" rx="9" fill="rgba(255,255,255,0.68)"/>
+                  <text x="33" y="49" text-anchor="middle" class="loading-tile-letter">S</text>
+                </g>
+                <g transform="translate(139, 100) rotate(4 33 33)" class="load-tile-bob lb-2">
+                  <rect y="7" width="66" height="66" rx="14" fill="url(#loadMintBase)"/>
+                  <rect width="66" height="66" rx="14" fill="url(#loadMintFace)" stroke="url(#loadMintRim)" stroke-width="2"/>
+                  <rect x="5" y="4" width="56" height="19" rx="9" fill="rgba(255,255,255,0.68)"/>
+                  <text x="33" y="49" text-anchor="middle" class="loading-tile-letter">P</text>
+                </g>
+                <g transform="translate(212, 95) rotate(-3 33 33)" class="load-tile-bob lb-3">
+                  <rect y="7" width="66" height="66" rx="14" fill="url(#loadMintBase)"/>
+                  <rect width="66" height="66" rx="14" fill="url(#loadMintFace)" stroke="url(#loadMintRim)" stroke-width="2"/>
+                  <rect x="5" y="4" width="56" height="19" rx="9" fill="rgba(255,255,255,0.68)"/>
+                  <text x="33" y="49" text-anchor="middle" class="loading-tile-letter">I</text>
+                </g>
+                <g transform="translate(284, 99) rotate(6 33 33)" class="load-tile-bob lb-4">
+                  <rect y="7" width="66" height="66" rx="14" fill="url(#loadMintBase)"/>
+                  <rect width="66" height="66" rx="14" fill="url(#loadMintFace)" stroke="url(#loadMintRim)" stroke-width="2"/>
+                  <rect x="5" y="4" width="56" height="19" rx="9" fill="rgba(255,255,255,0.68)"/>
+                  <text x="33" y="49" text-anchor="middle" class="loading-tile-letter">N</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Lower Sand Loading Progress Bar & Subtitle -->
+          <div class="loading-footer">
+            <div id="loading-status-text" class="loading-status-text">LOADING... 0%</div>
+            <div
+              id="loading-progressbar"
+              class="loading-bar-capsule"
+              role="progressbar"
+              aria-label="Loading progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="loading-bar-track">
+                <div id="loading-bar-fill" class="loading-bar-fill"></div>
+              </div>
+            </div>
+            <div id="loading-subtitle" class="loading-subtitle">Unscrambling new horizons...</div>
+          </div>
+        </div>
+
+        <div class="loading-corner-star" aria-hidden="true"></div>
+      </section>
+
+      <!-- ======================== HOME SCREEN ======================== -->
+      <section id="screen-home" class="screen screen-home" aria-label="Home Screen">
+
+        <!-- Sunlit Beach Backdrop with Palm Fronds, Sunbeams, Turquoise Waves & Warm Sand -->
+        <div class="home-sunlit-bg" aria-hidden="true">
+          <img
+            class="home-beach-bg-img"
+            src="assets/backgrounds/puzzle_bg_beach.jpg"
+            alt=""
+            decoding="async"
+          />
+          <div class="home-beach-veil"></div>
+          <div class="home-sunbeams"></div>
+          <svg class="home-sparkles-svg" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid slice">
+            <!-- Subtle delicate sparkle near top-right of logo -->
+            <path d="M352 178 Q352 186 360 186 Q352 186 352 194 Q352 186 344 186 Q352 186 352 178 Z" fill="none" stroke="#E2C38E" stroke-width="1.35" stroke-linejoin="round" opacity="0.9"/>
+            <circle cx="362" cy="172" r="1.8" fill="#F4D38C" opacity="0.85"/>
+          </svg>
+        </div>
+
+        <!-- Top Bar: Settings & Help (Left) + Gem & Coin Pills (Right) -->
+        <div class="home-top-bar">
+          <div class="home-top-left-group">
+            <button id="home-settings-btn" class="home-settings-circle" title="Settings" aria-label="Settings">
+              <svg viewBox="0 0 24 24" class="home-gear-svg" aria-hidden="true">
+                <path fill="currentColor" fill-rule="evenodd" d="M10.32 2.4a1.2 1.2 0 0 1 1.18-1h1a1.2 1.2 0 0 1 1.18 1l.28 1.66a7.6 7.6 0 0 1 1.82.75l1.37-.97a1.2 1.2 0 0 1 1.54.13l.71.71a1.2 1.2 0 0 1 .13 1.54l-.97 1.37c.32.57.58 1.18.75 1.82l1.66.28a1.2 1.2 0 0 1 1 1.18v1a1.2 1.2 0 0 1-1 1.18l-1.66.28a7.6 7.6 0 0 1-.75 1.82l.97 1.37a1.2 1.2 0 0 1-.13 1.54l-.71.71a1.2 1.2 0 0 1-1.54.13l-1.37-.97a7.6 7.6 0 0 1-1.82.75l-.28 1.66a1.2 1.2 0 0 1-1.18 1h-1a1.2 1.2 0 0 1-1.18-1l-.28-1.66a7.6 7.6 0 0 1-1.82-.75l-1.37.97a1.2 1.2 0 0 1-1.54-.13l-.71-.71a1.2 1.2 0 0 1-.13-1.54l.97-1.37a7.6 7.6 0 0 1-.75-1.82l-1.66-.28a1.2 1.2 0 0 1-1-1.18v-1a1.2 1.2 0 0 1 1-1.18l1.66-.28a7.6 7.6 0 0 1 .75-1.82l-.97-1.37a1.2 1.2 0 0 1 .13-1.54l.71-.71a1.2 1.2 0 0 1 1.54-.13l1.37.97a7.6 7.6 0 0 1 1.82-.75l.28-1.66ZM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"/>
+              </svg>
+            </button>
+            <button id="home-tutorial-btn" class="home-settings-circle home-help-circle" title="How to Play Tutorial" aria-label="Tutorial">
+              <span class="help-q-mark" aria-hidden="true">?</span>
+            </button>
+          </div>
+
+          <div class="home-currency-group">
+            <button id="home-gems-btn" class="home-gem-pill" title="Get Free Red Gems" aria-label="Red Gems">
+              <svg class="home-ruby-svg" viewBox="0 0 28 28" aria-hidden="true">
+                <defs>
+                  <linearGradient id="rubyGradMain" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FF94B2"/>
+                    <stop offset="48%" stop-color="#F14E7A"/>
+                    <stop offset="100%" stop-color="#C62654"/>
+                  </linearGradient>
+                  <linearGradient id="rubyFacetLight" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFD8E4"/>
+                    <stop offset="100%" stop-color="#FF7EA2"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="14,2 24,8 24,20 14,26 4,20 4,8" fill="url(#rubyGradMain)" stroke="#B8224C" stroke-width="1"/>
+                <polygon points="14,2 24,8 19,11 14,7.5 9,11 4,8" fill="url(#rubyFacetLight)" opacity="0.92"/>
+                <polygon points="9,11 14,7.5 19,11 19,17 14,20.5 9,17" fill="#FF7098" opacity="0.78"/>
+                <polygon points="14,20.5 19,17 24,20 14,26 4,20 9,17" fill="#B51F4B" opacity="0.62"/>
+                <polygon points="11,9.5 14,7.8 16.5,9.5 14,12.5" fill="#FFFFFF" opacity="0.7"/>
+              </svg>
+              <span id="home-gems">20</span>
+              <span class="home-pill-plus gem-plus" aria-hidden="true">+</span>
+            </button>
+            <button id="home-coins-btn" class="home-coin-pill" title="Get Free Gold Coins" aria-label="Gold Coins">
+              <span class="home-coin-disc" aria-hidden="true"></span>
+              <span id="home-coins">120</span>
+              <span class="home-pill-plus coin-plus" aria-hidden="true">+</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Portrait Content Stack -->
+        <div class="home-inner-layout">
+          <!-- Centerpiece 3D Tile Logo: WORD / SPIN -->
+          <div class="home-hero">
+            <div class="home-hero-glow" aria-hidden="true"></div>
+            <div id="home-emblem-btn" class="home-logo-stage" role="button" tabindex="0" aria-label="WordSpin Logo">
+              <svg class="home-logo-svg" viewBox="0 0 400 134" role="img" aria-label="WordSpin">
+                <defs>
+                  <linearGradient id="creamTileFace" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFFDF8"/>
+                    <stop offset="62%" stop-color="#FCF2DF"/>
+                    <stop offset="100%" stop-color="#F2DFBE"/>
+                  </linearGradient>
+                  <linearGradient id="creamTileRim" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="100%" stop-color="#D7BE98"/>
+                  </linearGradient>
+                  <linearGradient id="mintTileFace" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#EBFDF6"/>
+                    <stop offset="56%" stop-color="#BFF1E1"/>
+                    <stop offset="100%" stop-color="#96E1CC"/>
+                  </linearGradient>
+                  <linearGradient id="mintTileRim" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="100%" stop-color="#76C4AF"/>
+                  </linearGradient>
+                  <filter id="tileSoftShadow" x="-16%" y="-14%" width="132%" height="145%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="3.6" flood-color="#6A5134" flood-opacity="0.22"/>
+                  </filter>
+                  <filter id="mintSoftShadow" x="-16%" y="-14%" width="132%" height="145%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="3.6" flood-color="#2D7563" flood-opacity="0.24"/>
+                  </filter>
+                </defs>
+
+                <!-- Row 1: W O R D (4 Rounded 3D Cream Letter Tiles) -->
+                <g filter="url(#tileSoftShadow)" class="logo-tile-row">
+                  <g transform="translate(83, 6)" class="logo-tile-float tf-1">
+                    <rect y="5" width="53" height="53" rx="12" fill="#CEB189"/>
+                    <rect width="53" height="53" rx="12" fill="url(#creamTileFace)" stroke="url(#creamTileRim)" stroke-width="1.6"/>
+                    <rect x="4" y="3" width="45" height="16" rx="7" fill="rgba(255,255,255,0.74)"/>
+                    <text x="26.5" y="37" text-anchor="middle" class="tile-letter-txt">W</text>
+                  </g>
+                  <g transform="translate(143, 6)" class="logo-tile-float tf-2">
+                    <rect y="5" width="53" height="53" rx="12" fill="#CEB189"/>
+                    <rect width="53" height="53" rx="12" fill="url(#creamTileFace)" stroke="url(#creamTileRim)" stroke-width="1.6"/>
+                    <rect x="4" y="3" width="45" height="16" rx="7" fill="rgba(255,255,255,0.74)"/>
+                    <text x="26.5" y="37" text-anchor="middle" class="tile-letter-txt">O</text>
+                  </g>
+                  <g transform="translate(203, 6)" class="logo-tile-float tf-3">
+                    <rect y="5" width="53" height="53" rx="12" fill="#CEB189"/>
+                    <rect width="53" height="53" rx="12" fill="url(#creamTileFace)" stroke="url(#creamTileRim)" stroke-width="1.6"/>
+                    <rect x="4" y="3" width="45" height="16" rx="7" fill="rgba(255,255,255,0.74)"/>
+                    <text x="26.5" y="37" text-anchor="middle" class="tile-letter-txt">R</text>
+                  </g>
+                  <g transform="translate(263, 6)" class="logo-tile-float tf-4">
+                    <rect y="5" width="53" height="53" rx="12" fill="#CEB189"/>
+                    <rect width="53" height="53" rx="12" fill="url(#creamTileFace)" stroke="url(#creamTileRim)" stroke-width="1.6"/>
+                    <rect x="4" y="3" width="45" height="16" rx="7" fill="rgba(255,255,255,0.74)"/>
+                    <text x="26.5" y="37" text-anchor="middle" class="tile-letter-txt">D</text>
+                  </g>
+                </g>
+
+                <!-- Row 2: S P I N (4 Rounded 3D Mint-Teal Letter Tiles) -->
+                <g filter="url(#mintSoftShadow)" class="logo-tile-row">
+                  <g transform="translate(83, 69)" class="logo-tile-float tf-1">
+                    <rect y="5" width="53" height="53" rx="12" fill="#6BBAA5"/>
+                    <rect width="53" height="53" rx="12" fill="url(#mintTileFace)" stroke="url(#mintTileRim)" stroke-width="1.6"/>
+                    <rect x="4" y="3" width="45" height="16" rx="7" fill="rgba(255,255,255,0.72)"/>
+                    <text x="26.5" y="37" text-anchor="middle" class="tile-letter-txt tile-letter-mint">S</text>
+                  </g>
+                  <g transform="translate(143, 69)" class="logo-tile-float tf-2">
+                    <rect y="5" width="53" height="53" rx="12" fill="#6BBAA5"/>
+                    <rect width="53" height="53" rx="12" fill="url(#mintTileFace)" stroke="url(#mintTileRim)" stroke-width="1.6"/>
+                    <rect x="4" y="3" width="45" height="16" rx="7" fill="rgba(255,255,255,0.72)"/>
+                    <text x="26.5" y="37" text-anchor="middle" class="tile-letter-txt tile-letter-mint">P</text>
+                  </g>
+                  <g transform="translate(203, 69)" class="logo-tile-float tf-3">
+                    <rect y="5" width="53" height="53" rx="12" fill="#6BBAA5"/>
+                    <rect width="53" height="53" rx="12" fill="url(#mintTileFace)" stroke="url(#mintTileRim)" stroke-width="1.6"/>
+                    <rect x="4" y="3" width="45" height="16" rx="7" fill="rgba(255,255,255,0.72)"/>
+                    <text x="26.5" y="37" text-anchor="middle" class="tile-letter-txt tile-letter-mint">I</text>
+                  </g>
+                  <g transform="translate(263, 69)" class="logo-tile-float tf-4">
+                    <rect y="5" width="53" height="53" rx="12" fill="#6BBAA5"/>
+                    <rect width="53" height="53" rx="12" fill="url(#mintTileFace)" stroke="url(#mintTileRim)" stroke-width="1.6"/>
+                    <rect x="4" y="3" width="45" height="16" rx="7" fill="rgba(255,255,255,0.72)"/>
+                    <text x="26.5" y="37" text-anchor="middle" class="tile-letter-txt tile-letter-mint">N</text>
+                  </g>
+                </g>
+
+                <!-- Delicate 4-point sparkle beside right edge -->
+                <path d="M338 55 Q338 63 346 63 Q338 63 338 71 Q338 63 330 63 Q338 63 338 55 Z" fill="#FFFDF6" stroke="#DFC08A" stroke-width="1.1" stroke-linejoin="round" opacity="0.92"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Center Delicate Crossword-Grid Watermark -->
+          <div class="home-grid-watermark" aria-hidden="true">
+            <svg class="watermark-grid-svg" viewBox="0 0 364 196" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="gridFadeMaskGrad" cx="50%" cy="50%" r="54%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+                  <stop offset="72%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                </radialGradient>
+                <mask id="gridFadeMask">
+                  <rect width="364" height="196" fill="url(#gridFadeMaskGrad)"/>
+                </mask>
+              </defs>
+
+              <!-- Faint warm-sand background lattice -->
+              <g mask="url(#gridFadeMask)" stroke="#BDAE96" stroke-width="0.75" opacity="0.22">
+                <path d="M22 8 V188 M46 8 V188 M70 8 V188 M94 8 V188 M118 8 V188 M142 8 V188 M166 8 V188 M190 8 V188 M214 8 V188 M238 8 V188 M262 8 V188 M286 8 V188 M310 8 V188 M334 8 V188"/>
+                <path d="M10 14 H354 M10 38 H354 M10 62 H354 M10 86 H354 M10 110 H354 M10 134 H354 M10 158 H354 M10 182 H354"/>
+              </g>
+
+              <!-- Interlocking Crossword Cells (matching reference silhouette) -->
+              <g class="wm-cells" fill="rgba(255, 253, 248, 0.48)" stroke="#BCAE98" stroke-width="1" opacity="0.64">
+                <!-- Left-center vertical column (col 4: x=118) -->
+                <rect x="118" y="14" width="24" height="24"/>
+                <rect x="118" y="38" width="24" height="24"/>
+                <rect x="118" y="62" width="24" height="24"/>
+                <rect x="118" y="86" width="24" height="24"/>
+                <rect x="118" y="110" width="24" height="24"/>
+                <rect x="118" y="134" width="24" height="24"/>
+
+                <!-- Upper-left horizontal word (row 2: y=38, cols 1..6) -->
+                <rect x="46" y="38" width="24" height="24"/>
+                <rect x="70" y="38" width="24" height="24"/>
+                <rect x="94" y="38" width="24" height="24"/>
+                <rect x="142" y="38" width="24" height="24"/>
+
+                <!-- Left vertical stem (col 2: x=70) -->
+                <rect x="70" y="62" width="24" height="24"/>
+                <rect x="70" y="86" width="24" height="24"/>
+                <rect x="70" y="110" width="24" height="24"/>
+                <rect x="70" y="134" width="24" height="24"/>
+
+                <!-- Lower-left horizontal word (row 5: y=110, cols 1..4) -->
+                <rect x="46" y="110" width="24" height="24"/>
+                <rect x="94" y="110" width="24" height="24"/>
+
+                <!-- Right-center vertical column (col 9: x=214) -->
+                <rect x="214" y="38" width="24" height="24"/>
+                <rect x="214" y="62" width="24" height="24"/>
+                <rect x="214" y="86" width="24" height="24"/>
+                <rect x="214" y="110" width="24" height="24"/>
+                <rect x="214" y="134" width="24" height="24"/>
+
+                <!-- Mid-right horizontal word (row 4: y=86, cols 8..12) -->
+                <rect x="190" y="86" width="24" height="24"/>
+                <rect x="238" y="86" width="24" height="24"/>
+                <rect x="262" y="86" width="24" height="24"/>
+                <rect x="286" y="86" width="24" height="24"/>
+
+                <!-- Far-right vertical column (col 11: x=262) -->
+                <rect x="262" y="14" width="24" height="24"/>
+                <rect x="262" y="38" width="24" height="24"/>
+                <rect x="262" y="62" width="24" height="24"/>
+                <rect x="262" y="110" width="24" height="24"/>
+                <rect x="262" y="134" width="24" height="24"/>
+
+                <!-- Bottom-right horizontal word (row 6: y=134, cols 8..11) -->
+                <rect x="190" y="134" width="24" height="24"/>
+                <rect x="238" y="134" width="24" height="24"/>
+              </g>
+
+              <!-- Tiny Crossword Clue Numbers -->
+              <g class="wm-nums" fill="#9E8E76" font-family="VarelaRound, sans-serif" font-size="8.5" font-weight="700" opacity="0.68">
+                <text x="121.5" y="24">1</text>
+                <text x="49.5" y="48">2</text>
+                <text x="217.5" y="48">1</text>
+                <text x="265.5" y="24">1</text>
+                <text x="265.5" y="72">1</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Lower Action Stack: Glossy Coral-Orange PLAY + Secondary Cream Pills + Mystery Theme Category -->
+          <div class="home-actions">
+            <!-- Primary CTA: Large Glossy Coral-Orange Pill Button with Gold Rim -->
+            <button id="btn-play-main" class="amber-play-btn coral-play-btn" type="button">
+              <span class="amber-play-inner coral-play-inner">
+                <svg class="amber-play-ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6.5 4.2 L19.8 12 L6.5 19.8 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+                </svg>
+                <span class="amber-play-copy">
+                  <span class="amber-play-title">PLAY</span>
+                  <span id="btn-play-label" class="amber-play-sub">LEVEL 1</span>
+                </span>
+              </span>
+            </button>
+
+            <!-- Secondary Row: DAILY PUZZLE & LEVELS -->
+            <div class="home-secondary-row">
+              <button id="btn-daily-challenge" class="home-pill-secondary" type="button" aria-label="Daily Puzzle">
+                <span id="daily-challenge-dot" class="pill-badge-dot" hidden></span>
+                <span class="home-pill-sec-inner">
+                  <svg class="pill-sec-ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2.1"/>
+                    <path d="M3.5 9.8 H20.5 M8 3 V6.5 M16 3 V6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                    <circle cx="8.5" cy="14" r="1.2" fill="currentColor"/>
+                    <circle cx="12" cy="14" r="1.2" fill="currentColor"/>
+                    <circle cx="15.5" cy="14" r="1.2" fill="currentColor"/>
+                    <circle cx="8.5" cy="17.2" r="1.2" fill="currentColor"/>
+                    <circle cx="12" cy="17.2" r="1.2" fill="currentColor"/>
+                  </svg>
+                  <span>DAILY PUZZLE</span>
+                </span>
+              </button>
+
+              <button id="btn-level-map" class="home-pill-secondary" type="button" aria-label="Levels">
+                <span class="home-pill-sec-inner">
+                  <svg class="pill-sec-ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3.5 6.2 L9.2 4.2 L14.8 6.2 L20.5 4.2 V17.8 L14.8 19.8 L9.2 17.8 L3.5 19.8 Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                    <path d="M9.2 4.2 V17.8 M14.8 6.2 V19.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  </svg>
+                  <span>LEVELS</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Separate Category CTA: MYSTERY THEME -->
+            <button id="btn-home-mystery-theme" class="home-mystery-category-btn" type="button" aria-label="Mystery Theme Category">
+              <span class="mystery-cat-shimmer" aria-hidden="true"></span>
+              <span class="mystery-cat-icon" aria-hidden="true">
+                <svg class="mystery-sparkle-svg" viewBox="0 0 28 28" aria-hidden="true">
+                  <path d="M15.5 3.5 L17.6 10.9 L25 13 L17.6 15.1 L15.5 22.5 L13.4 15.1 L6 13 L13.4 10.9 Z" fill="#F8CA5A" stroke="#DF9F2C" stroke-width="1" stroke-linejoin="round"/>
+                  <path d="M7 4.5 L8 7.5 L11 8.5 L8 9.5 L7 12.5 L6 9.5 L3 8.5 L6 7.5 Z" fill="#FBE08C"/>
+                  <circle cx="7.5" cy="21" r="1.7" fill="#F5BE4E"/>
+                </svg>
+              </span>
+              <span class="mystery-cat-copy">
+                <span class="mystery-cat-title">MYSTERY THEME</span>
+                <span id="home-mystery-sub" class="mystery-cat-sub">Separate Enchanted Mode</span>
+              </span>
+              <span class="mystery-cat-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Rounded Cream Bottom Dock: SHOP • SPIN • ACTIVITIES -->
+        <nav class="home-bottom-nav" aria-label="Main Navigation">
+          <button id="btn-open-shop" class="home-nav-item" type="button" aria-label="Shop">
+            <svg class="home-nav-ico home-shop-ico" viewBox="0 0 28 28" aria-hidden="true">
+              <!-- Storefront body -->
+              <rect x="6" y="13" width="16" height="10.5" rx="1.6" fill="#FDF3E3" stroke="#9B7552" stroke-width="1.5"/>
+              <!-- Door -->
+              <rect x="11.5" y="17" width="5" height="6.5" rx="1" fill="#CFA882" stroke="#8C6442" stroke-width="1.2"/>
+              <!-- Striped Coral & Cream Awning -->
+              <path d="M4.5 11.5 L6.8 5.8 H21.2 L23.5 11.5 Z" fill="#F29486" stroke="#9B7552" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M9.6 5.8 L8.8 11.5 H12.4 L12.8 5.8 Z" fill="#FFF7EB"/>
+              <path d="M15.2 5.8 L15.6 11.5 H19.2 L18.4 5.8 Z" fill="#FFF7EB"/>
+              <!-- Awning scallops -->
+              <path d="M4.5 11.5 C4.5 13.4 6.6 14.2 8.2 13.4 C9.6 14.3 11.6 14.3 12.8 13.3 C14 14.3 16 14.3 17.2 13.3 C18.4 14.3 20.4 14.3 21.8 13.4 C22.8 13.8 23.5 12.8 23.5 11.5" fill="none" stroke="#9B7552" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="home-nav-label">SHOP</span>
+          </button>
+
+          <button id="btn-home-spin" class="home-nav-spin-btn" type="button" aria-label="Spin Wheel">
+            <span class="spin-sparkle-tr" aria-hidden="true">✦</span>
+            <span class="spin-sparkle-bl" aria-hidden="true">✦</span>
+            <span class="spin-wheel-halo">
+              <svg class="spin-wheel-mini-svg" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="spinGoldRim" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFE69A"/>
+                    <stop offset="50%" stop-color="#F0BC4D"/>
+                    <stop offset="100%" stop-color="#C88B22"/>
+                  </linearGradient>
+                  <linearGradient id="spinHubGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFF5C4"/>
+                    <stop offset="100%" stop-color="#DF9E2C"/>
+                  </linearGradient>
+                </defs>
+                <!-- Outer Gold Rim -->
+                <circle cx="32" cy="33" r="27.5" fill="url(#spinGoldRim)" stroke="#B77B18" stroke-width="1.2"/>
+                <!-- 8 Pastel Wheel Segments -->
+                <g transform="translate(32, 33)">
+                  <path d="M0,0 L0,-23.5 A23.5,23.5 0 0,1 16.6,-16.6 Z" fill="#FBE178"/>
+                  <path d="M0,0 L16.6,-16.6 A23.5,23.5 0 0,1 23.5,0 Z" fill="#F7B286"/>
+                  <path d="M0,0 L23.5,0 A23.5,23.5 0 0,1 16.6,16.6 Z" fill="#F38D9B"/>
+                  <path d="M0,0 L16.6,16.6 A23.5,23.5 0 0,1 0,23.5 Z" fill="#C9B0F5"/>
+                  <path d="M0,0 L0,23.5 A23.5,23.5 0 0,1 -16.6,16.6 Z" fill="#8CCCF4"/>
+                  <path d="M0,0 L-16.6,16.6 A23.5,23.5 0 0,1 -23.5,0 Z" fill="#95E1C7"/>
+                  <path d="M0,0 L-23.5,0 A23.5,23.5 0 0,1 -16.6,-16.6 Z" fill="#FCE588"/>
+                  <path d="M0,0 L-16.6,-16.6 A23.5,23.5 0 0,1 0,-23.5 Z" fill="#F69BB2"/>
+                  <!-- Crisp white spokes -->
+                  <g stroke="rgba(255,255,255,0.65)" stroke-width="1">
+                    <line x1="0" y1="-23.5" x2="0" y2="23.5"/>
+                    <line x1="-23.5" y1="0" x2="23.5" y2="0"/>
+                    <line x1="-16.6" y1="-16.6" x2="16.6" y2="16.6"/>
+                    <line x1="16.6" y1="-16.6" x2="-16.6" y2="16.6"/>
+                  </g>
+                </g>
+                <!-- Inner Gold Ring & Center Hub -->
+                <circle cx="32" cy="33" r="23.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+                <circle cx="32" cy="33" r="6.5" fill="url(#spinHubGold)" stroke="#B77B18" stroke-width="1"/>
+                <circle cx="32" cy="33" r="2.6" fill="#FFF9E0"/>
+                <!-- Top Gold Pointer Pin -->
+                <path d="M32 13.5 L27.5 4.5 A4.5 4.5 0 0 1 36.5 4.5 Z" fill="url(#spinGoldRim)" stroke="#B77B18" stroke-width="1" stroke-linejoin="round"/>
+                <circle cx="32" cy="6.2" r="1.7" fill="#FFF9E0"/>
+              </svg>
+            </span>
+            <span class="spin-nav-pill">SPIN</span>
+          </button>
+
+          <button id="btn-open-activities" class="home-nav-item" type="button" aria-label="Activities">
+            <span id="activities-nav-dot" class="nav-badge-dot"></span>
+            <svg class="home-nav-ico home-activities-ico" viewBox="0 0 28 28" aria-hidden="true">
+              <!-- Ferris wheel base legs -->
+              <path d="M9.5 23.5 L14 14.5 L18.5 23.5 M7.5 23.5 H20.5" fill="none" stroke="#9B7552" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Wheel ring & spokes -->
+              <circle cx="14" cy="13" r="8.2" fill="#FDF3E3" stroke="#9B7552" stroke-width="1.6"/>
+              <path d="M14 4.8 V21.2 M5.8 13 H22.2 M8.2 7.2 L19.8 18.8 M19.8 7.2 L8.2 18.8" stroke="#B69068" stroke-width="1.25"/>
+              <circle cx="14" cy="13" r="2.4" fill="#F8D27C" stroke="#9B7552" stroke-width="1.3"/>
+            </svg>
+            <span class="home-nav-label">ACTIVITIES</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ======================== LEVEL MAP SCREEN ======================== -->
+      <section id="screen-map" class="screen screen-map" aria-label="Level Map">
+        <div class="map-bg-decor" aria-hidden="true">
+          <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" class="map-bg-svg">
+            <defs>
+              <radialGradient id="mapWarmLeft" cx="14%" cy="14%" r="58%">
+                <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#FAF6F0" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="mapCoolRight" cx="94%" cy="20%" r="50%">
+                <stop offset="0%" stop-color="#DFEFF2" stop-opacity="0.62"/>
+                <stop offset="100%" stop-color="#FAF6F0" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="mapCoolBottomLeft" cx="12%" cy="88%" r="45%">
+                <stop offset="0%" stop-color="#E4F0F3" stop-opacity="0.48"/>
+                <stop offset="100%" stop-color="#FAF6F0" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="390" height="844" fill="url(#mapWarmLeft)"/>
+            <rect width="390" height="844" fill="url(#mapCoolRight)"/>
+            <rect width="390" height="844" fill="url(#mapCoolBottomLeft)"/>
+
+            <!-- Faint crossword-grid watermarks -->
+            <g class="map-wm-grid" fill="none" stroke="#D2C4AE" stroke-width="1.2" opacity="0.52">
+              <rect x="316" y="302" width="12" height="12" rx="2"/>
+              <rect x="330" y="302" width="12" height="12" rx="2"/>
+              <rect x="344" y="302" width="12" height="12" rx="2"/>
+              <rect x="344" y="316" width="12" height="12" rx="2"/>
+              <rect x="358" y="316" width="12" height="12" rx="2"/>
+              <rect x="358" y="330" width="12" height="12" rx="2"/>
+
+              <rect x="34" y="400" width="12" height="12" rx="2"/>
+              <rect x="20" y="414" width="12" height="12" rx="2"/>
+              <rect x="34" y="414" width="12" height="12" rx="2"/>
+              <rect x="48" y="414" width="12" height="12" rx="2"/>
+              <rect x="20" y="428" width="12" height="12" rx="2"/>
+
+              <rect x="354" y="628" width="12" height="12" rx="2"/>
+              <rect x="340" y="642" width="12" height="12" rx="2"/>
+              <rect x="354" y="642" width="12" height="12" rx="2"/>
+              <rect x="340" y="656" width="12" height="12" rx="2"/>
+
+              <rect x="22" y="728" width="12" height="12" rx="2"/>
+              <rect x="22" y="742" width="12" height="12" rx="2"/>
+              <rect x="36" y="742" width="12" height="12" rx="2"/>
+              <rect x="50" y="742" width="12" height="12" rx="2"/>
+              <rect x="36" y="756" width="12" height="12" rx="2"/>
+            </g>
+
+            <!-- Subtle botanical leaf sprigs -->
+            <g class="map-wm-leaves" fill="#D7C8B0" opacity="0.68">
+              <path d="M28 310 C22 302, 26 294, 34 298 C36 305, 33 310, 28 310 Z"/>
+              <path d="M36 306 C38 298, 45 294, 46 301 C44 307, 39 308, 36 306 Z"/>
+              <path d="M36 544 C28 536, 30 524, 40 530 C44 538, 40 544, 36 544 Z"/>
+              <path d="M32 548 C25 546, 23 552, 29 555 C34 556, 36 551, 32 548 Z"/>
+              <path d="M346 756 C352 746, 362 744, 358 754 C354 760, 349 760, 346 756 Z"/>
+              <path d="M342 762 C348 762, 353 767, 346 770 C340 770, 339 765, 342 762 Z"/>
+            </g>
+
+            <!-- Tiny gold sparkles & soft confetti -->
+            <g class="map-wm-sparkles">
+              <path d="M358 424 L360.5 430.5 L367 433 L360.5 435.5 L358 442 L355.5 435.5 L349 433 L355.5 430.5 Z" fill="#E8BE67" opacity="0.88"/>
+              <path d="M234 654 L236 660 L242 662 L236 664 L234 670 L232 664 L226 662 L232 660 Z" fill="#E8BE67" opacity="0.84"/>
+              <path d="M356 528 L361 533 L356 538 L351 533 Z" fill="#9BC9D8" opacity="0.72"/>
+              <circle cx="304" cy="332" r="2.8" fill="#F2A4A8" opacity="0.78"/>
+              <circle cx="36" cy="630" r="2.6" fill="#F2A4A8" opacity="0.72"/>
+              <circle cx="90" cy="762" r="2.2" fill="#F2A4A8" opacity="0.72"/>
+              <path d="M270 315 Q276 310 281 306 L284 310 Q279 315 273 319 Z" fill="#A5CEDB" opacity="0.75"/>
+              <path d="M70 388 Q74 394 79 396 L76 400 Q70 397 66 391 Z" fill="#F0CF89" opacity="0.75"/>
+              <path d="M100 416 Q106 415 111 412 L112 416 Q107 420 101 420 Z" fill="#C6D4C4" opacity="0.7"/>
+              <path d="M100 750 Q105 756 110 758 L107 762 Q101 759 96 753 Z" fill="#EDD092" opacity="0.75"/>
+            </g>
+          </svg>
+        </div>
+
+        <header class="map-topbar">
+          <button id="map-back-btn" class="map-back-circle" type="button" aria-label="Back to Home">
+            <svg viewBox="0 0 24 24" class="map-back-svg" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="map-progress-pill" aria-label="Unlocked Levels Progress">
+            <div class="map-progress-row">
+              <svg viewBox="0 0 24 24" class="map-key-svg" aria-hidden="true">
+                <circle cx="15.5" cy="8.5" r="4.1" fill="#F4C453" stroke="#B77E1F" stroke-width="1.5"/>
+                <circle cx="16.2" cy="7.8" r="1.25" fill="#FFF7D6"/>
+                <path d="M12.2 11.8 L4.6 19.4 M6.9 17.1 L9.1 19.3 M9.5 14.5 L11.4 16.4" stroke="#C58B24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="map-progress-sub" class="map-progress-text">1 / 1,000 Unlocked</span>
+            </div>
+            <div class="map-progress-track" aria-hidden="true">
+              <div id="map-progress-fill" class="map-progress-fill" style="width: 4%"></div>
+            </div>
+          </div>
+
+          <div class="map-topbar-spacer" aria-hidden="true"></div>
+        </header>
+
+        <div id="map-tier-tabs" class="tier-tabs" role="tablist">
+          <button class="tier-tab is-active" type="button" role="tab" data-tier="0">1–20<small>6×6</small></button>
+          <button class="tier-tab" type="button" role="tab" data-tier="1">21–200<small>8×8</small></button>
+          <button class="tier-tab" type="button" role="tab" data-tier="2">201–500<small>10×10</small></button>
+          <button class="tier-tab" type="button" role="tab" data-tier="3">501–1000<small>12×12</small></button>
+        </div>
+
+        <div id="map-tier-banner" class="tier-banner">
+          <div class="tier-banner-copy">
+            <span id="tier-banner-name">Levels 1–20 • 6×6 Grid</span>
+            <span id="tier-banner-desc">6×6 grid &bull; 4–6 words &bull; Relaxing start</span>
+          </div>
+          <svg viewBox="0 0 64 46" class="tier-banner-decor" aria-hidden="true">
+            <path d="M44 10 L46 15.5 L51.5 17.5 L46 19.5 L44 25 L42 19.5 L36.5 17.5 L42 15.5 Z" fill="#F0C05A"/>
+            <path d="M18 11 L19.2 14 L22.2 15.2 L19.2 16.4 L18 19.4 L16.8 16.4 L13.8 15.2 L16.8 14 Z" fill="#F3CE7D" opacity="0.85"/>
+            <circle cx="32" cy="24" r="2.2" fill="#F4B2B5" opacity="0.82"/>
+            <circle cx="29" cy="14" r="1.4" fill="#F5D388" opacity="0.8"/>
+            <path d="M48 39 C46 31, 52 24, 59 25 C58 33, 53 38, 48 39 Z" fill="#DDD0BA" opacity="0.8"/>
+            <path d="M44 40 C39 36, 40 31, 45 33 C47 36, 46 39, 44 40 Z" fill="#E3D7C3" opacity="0.75"/>
+          </svg>
+        </div>
+
+        <div id="map-grid-scroll" class="map-grid-scroll">
+          <div id="map-level-grid" class="map-winding-board map-continuous-board"></div>
+        </div>
+      </section>
+
+      <!-- ======================== PUZZLE GAME SCREEN ======================== -->
+      <section id="screen-game" class="screen screen-game" aria-label="WordSpin Puzzle">
+        <div id="puzzle-bg-layer" class="puzzle-bg-layer" aria-hidden="true">
+          <img id="puzzle-bg-img" class="puzzle-bg-img" src="assets/backgrounds/puzzle_bg_beach.jpg" alt="" decoding="async" />
+          <div class="puzzle-bg-veil" aria-hidden="true"></div>
+          <canvas id="firefly-canvas" class="puzzle-firefly-canvas" aria-hidden="true"></canvas>
+        </div>
+        <svg class="game-corner-sparkle" viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M18 2 L21.5 14.5 L34 18 L21.5 21.5 L18 34 L14.5 21.5 L2 18 L14.5 14.5 Z" fill="rgba(255,255,255,0.88)"/>
+        </svg>
+
+        <!-- A. Top Utility Bar (Exit, Meta, Currencies, Tutorial & Settings) -->
+        <header class="game-topbar">
+          <div class="game-header-left">
+            <button id="game-home-btn" class="game-exit-btn" title="Save &amp; Exit to Home" aria-label="Exit to Home">
+              <svg viewBox="0 0 24 24" class="game-exit-svg" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Exit</span>
+            </button>
+            <div class="game-meta-compact">
+              <span id="game-level-badge" class="meta-level-txt">LV. 1</span>
+              <span class="meta-dot" aria-hidden="true">&bull;</span>
+              <span id="game-grid-tag" class="grid-size-tag">6×6</span>
+            </div>
+          </div>
+
+          <div class="game-header-right">
+            <button id="game-coins-btn" class="meta-currency-btn" title="Watch Ad for Gold Coins" aria-label="Gold Coins">
+              <span class="coin-icon tiny" aria-hidden="true"></span>
+              <span id="game-coins" class="meta-coin-txt">120</span>
+            </button>
+            <button id="game-gems-btn" class="meta-currency-btn" title="Watch Ad for Red Gems" aria-label="Red Gems">
+              <span class="gem-icon tiny" aria-hidden="true"></span>
+              <span id="game-gems" class="meta-gem-txt">20</span>
+            </button>
+            <span id="game-words-counter" class="words-counter">0 / 4</span>
+            <button id="game-tutorial-btn" class="game-gear-btn game-help-btn" title="How to Play Tutorial" aria-label="Tutorial">
+              <span class="game-help-q" aria-hidden="true">?</span>
+            </button>
+            <button id="game-settings-btn" class="game-gear-btn" title="Settings" aria-label="Settings">
+              <svg viewBox="0 0 24 24" class="ui-svg-icon"><path d="M12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z" /><path d="M19.4 13.5a7.7 7.7 0 0 0 .06-3l2.03-1.58-1.92-3.32-2.43.78a7.4 7.4 0 0 0-2.6-1.5l-.47-2.5H9.93l-.47 2.5a7.4 7.4 0 0 0-2.6 1.5l-2.43-.78-1.92 3.32L4.54 10.5a7.7 7.7 0 0 0 .06 3l-2.03 1.58 1.92 3.32 2.43-.78a7.4 7.4 0 0 0 2.6 1.5l.47 2.5h4.14l.47-2.5a7.4 7.4 0 0 0 2.6-1.5l2.43.78 1.92-3.32-2.03-1.58Z" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- B. Top-Center Pastel Red Theme Title + Blue Target Words Panel -->
+        <div class="clue-card">
+          <div class="theme-banner-center">
+            <span id="game-theme-title" class="theme-title">SEA &amp; BEACH</span>
+            <img id="game-bear-img" src="assets/sprites/bear_sleep.png" alt="Baby Bear" class="clue-bear-peek" title="Tap Baby Bear!">
+          </div>
+          <div id="clue-list" class="clue-list" aria-live="polite">
+            <!-- Target word pills injected here -->
+          </div>
+        </div>
+
+        <!-- Floating Live Drag Preview, Playable Tutorial Banner & Wave Badge -->
+        <div class="preview-bar">
+          <div id="drag-preview-pill" class="drag-preview-pill" aria-live="polite"></div>
+          <div id="playable-tutorial-banner" class="playable-tutorial-banner" hidden role="status" aria-live="polite">
+            <span id="playable-tutorial-text" class="playable-tut-txt">Touch &amp; drag across the glowing letters!</span>
+            <button id="btn-skip-playable-tutorial" class="playable-tut-skip" type="button" hidden>Skip</button>
+          </div>
+          <div id="layer-badge" class="layer-badge" hidden>Wave 1/2</div>
+        </div>
+
+        <!-- C. Centre Letter Grid -->
+        <div id="grid-stage" class="grid-stage">
+          <div id="grid-board" class="grid-board">
+            <svg id="grid-svg-layer" class="grid-svg-layer" aria-hidden="true"></svg>
+            <div id="grid-tiles" class="grid-tiles" role="grid" aria-label="Letter Grid"></div>
+            <!-- Animated Hand Pointer & Highlight Trail for Playable Level 1 Tutorial -->
+            <div id="tutorial-hand-overlay" class="tutorial-hand-overlay" hidden aria-hidden="true">
+              <svg id="tutorial-hand-trail-svg" class="tutorial-hand-trail-svg" aria-hidden="true"></svg>
+              <div id="tutorial-hand-ripple" class="tutorial-hand-ripple"></div>
+              <div id="tutorial-hand-touch-dot" class="tutorial-hand-touch-dot"></div>
+              <div id="tutorial-hand-pointer" class="tutorial-hand-pointer">
+                <svg class="tutorial-hand-svg" viewBox="0 0 64 64" fill="none">
+                  <defs>
+                    <linearGradient id="tutHandSkin" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFF7EC"/>
+                      <stop offset="55%" stop-color="#FFE1C4"/>
+                      <stop offset="100%" stop-color="#F5BF92"/>
+                    </linearGradient>
+                    <filter id="tutHandShadow" x="-25%" y="-20%" width="150%" height="155%">
+                      <feDropShadow dx="0" dy="4" stdDeviation="3.2" flood-color="#4A3525" flood-opacity="0.36"/>
+                    </filter>
+                  </defs>
+                  <g filter="url(#tutHandShadow)">
+                    <path d="M25 8 C25 5.2 27.2 3 30 3 C32.8 3 35 5.2 35 8 V26 C36.2 24.7 38 24 39.8 24 C42.3 24 44.3 25.7 44.8 28 C45.8 27.3 47 26.8 48.5 26.8 C51.3 26.8 53.5 29 53.5 31.8 V42.5 C53.5 52.2 46.2 59 36.2 59 H31.5 C23.6 59 18.8 54.6 15.2 48.2 L9.8 38.6 C8.4 36.2 9.2 33.1 11.6 31.7 C14 30.3 17.1 31.1 18.5 33.5 L25 41.2 V8 Z" fill="url(#tutHandSkin)" stroke="#8F5D3A" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M35 26 V35 M44.8 28 V36.5" stroke="#BE8760" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="30" cy="9.5" rx="2.7" ry="3.4" fill="#FFFFFF" opacity="0.72"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D. Bottom Glossy Beveled Action Bar -->
+        <footer class="bottom-action-bar">
+          <button id="btn-shuffle" class="gloss-action-btn gloss-sky">
+            <span class="gloss-action-inner">
+              <svg class="act-svg-ico act-shuffle-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 4h4v4M4 18l5.2-5.2M14.8 9.2L20 4M16 20h4v-4M4 6l16 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="act-txt">Shuffle</span>
+            </span>
+          </button>
+
+          <button id="btn-hint" class="gloss-action-btn gloss-silver">
+            <span class="gloss-action-inner">
+              <svg class="act-svg-ico act-bulb-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 18h6M10 21h4" stroke="#8C99AC" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M12 3a6.5 6.5 0 0 0-4.2 11.45c.7.6 1.2 1.45 1.2 2.35V17h6v-.2c0-.9.5-1.75 1.2-2.35A6.5 6.5 0 0 0 12 3Z" fill="url(#bulbGold)" stroke="#D9A32A" stroke-width="1.4" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="bulbGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFF4A8"/>
+                    <stop offset="60%" stop-color="#FFD859"/>
+                    <stop offset="100%" stop-color="#F2B830"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="act-txt">Hint</span>
+            </span>
+            <span id="bottom-hint-tag" class="hint-corner-badge">3</span>
+          </button>
+
+          <button id="btn-zap" class="gloss-action-btn gloss-coral">
+            <span class="gloss-action-inner">
+              <svg class="act-svg-ico act-bolt-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.5 2.5L5.5 13h6l-1 8.5L18.5 11h-6l1-8.5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"/>
+              </svg>
+              <span class="act-txt">Zap Decoys</span>
+              <span class="zap-count-pill">
+                <svg class="zap-clap-svg" viewBox="0 0 20 20" aria-hidden="true">
+                  <rect x="2" y="7" width="16" height="10" rx="2" fill="#4E6078"/>
+                  <path d="M2 7 L18 7 L17.4 4.2 A1.4 1.4 0 0 0 16 3 L4 3 A1.4 1.4 0 0 0 2.6 4.2 Z" fill="#6D809B"/>
+                  <path d="M5.5 3 L7.5 7 M10 3 L12 7 M14.5 3 L16.5 7" stroke="#FFFFFF" stroke-width="1.3"/>
+                  <polygon points="8.5,9.5 13,12 8.5,14.5" fill="#FFFFFF"/>
+                </svg>
+                <span id="zap-ad-tag">2/2</span>
+              </span>
+            </span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- ======================== SETTINGS MODAL ======================== -->
+      <div id="modal-settings" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Settings">
+        <div class="modal-card settings-card">
+          <div class="modal-ribbon">
+            <img src="assets/sprites/bear_sleep.png" alt="" class="ribbon-bear">
+            <span>SETTINGS</span>
+          </div>
+          <button class="modal-close-x" data-close-modal="modal-settings" aria-label="Close">×</button>
+
+          <div class="settings-list">
+            <label class="setting-row">
+              <span class="setting-label"><span class="s-ico">🔊</span> Music &amp; Sound Effects</span>
+              <input id="toggle-sound" type="checkbox" class="cozy-switch" checked>
+            </label>
+            <label class="setting-row">
+              <span class="setting-label"><span class="s-ico">📳</span> Haptic Vibration</span>
+              <input id="toggle-haptics" type="checkbox" class="cozy-switch" checked>
+            </label>
+            <label class="setting-row">
+              <span class="setting-label"><span class="s-ico">🌙</span> Cosy Dark Mode</span>
+              <input id="toggle-dark" type="checkbox" class="cozy-switch">
+            </label>
+
+            <button id="btn-how-to-play" class="setting-action-btn">🎓 Replay Tutorial</button>
+            <button id="btn-restore-purchases" class="setting-action-btn">🛍️ Restore Purchases</button>
+            <button id="btn-privacy" class="setting-action-btn">🛡️ Privacy &amp; Terms</button>
+          </div>
+
+          <button class="btn-cozy btn-peach modal-bottom-btn" data-close-modal="modal-settings">CLOSE</button>
+        </div>
+      </div>
+
+      <!-- ======================== INFO MODAL (How to Play / Privacy) ======================== -->
+      <div id="modal-info" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+        <div class="modal-card info-card">
+          <div class="modal-ribbon"><span id="info-modal-title">HOW TO PLAY</span></div>
+          <button class="modal-close-x" data-close-modal="modal-info" aria-label="Close">×</button>
+          <div id="info-modal-body" class="info-modal-body"></div>
+          <button class="btn-cozy btn-mint modal-bottom-btn" data-close-modal="modal-info">GOT IT!</button>
+        </div>
+      </div>
+
+      <!-- ======================== LEVEL COMPLETE MODAL ======================== -->
+      <div id="modal-complete" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Level Complete">
+        <div class="modal-card complete-card">
+          <div class="stars-row" id="complete-stars">
+            <span class="star-ico">★</span>
+            <span class="star-ico star-big">★</span>
+            <span class="star-ico">★</span>
+          </div>
+          <img id="party-bear-img" src="assets/sprites/bear_party.png" alt="Celebrating Baby Bear" class="party-bear-peek" title="Tap Baby Bear!">
+
+          <h2 id="complete-title" class="complete-title">LEVEL 1<br>COMPLETE!</h2>
+
+          <div class="coin-reward-banner">
+            <span class="coin-icon" aria-hidden="true"></span>
+            <span id="complete-coins-text">+25 COINS</span>
+          </div>
+
+          <button id="complete-daily-bar" class="complete-daily-bar" type="button">
+            <span id="complete-daily-text">🔥 Daily Goal: 1/5 • Streak: 0</span>
+          </button>
+
+          <p id="complete-stats" class="complete-stats">Time: 0m 42s • Words Found: 5/5</p>
+
+          <div id="complete-words-recap" class="complete-words-recap"></div>
+
+          <div class="complete-actions">
+            <button id="btn-double-coins" class="btn-cozy btn-gold">
+              DOUBLE COINS 🎬 <span id="double-coins-amt">(+50)</span>
+            </button>
+            <button id="btn-next-level" class="btn-cozy btn-mint">
+              NEXT LEVEL →
+            </button>
+            <button id="btn-complete-menu" class="text-link-btn">Back to Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== CELEBRATORY CONGRATULATIONS / REWARD POPUP ======================== -->
+      <div id="modal-ftue-complete" class="modal-backdrop congrats-modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Congratulations">
+        <div class="modal-card ftue-complete-card">
+          <div class="ftue-complete-rays" aria-hidden="true"></div>
+
+          <div class="stars-row ftue-stars-row" id="ftue-complete-stars">
+            <span class="star-ico star-left">★</span>
+            <span class="star-ico star-big">★</span>
+            <span class="star-ico star-right">★</span>
+          </div>
+
+          <div class="congrats-ribbon-wrap">
+            <span class="congrats-ribbon-tail is-left" aria-hidden="true"></span>
+            <div class="congrats-ribbon-banner">CONGRATULATIONS!</div>
+            <span class="congrats-ribbon-tail is-right" aria-hidden="true"></span>
+          </div>
+
+          <h2 id="congrats-subtitle-heading" class="ftue-complete-heading">LEVEL 1 COMPLETED!</h2>
+
+          <div class="congrats-chest-stage">
+            <div class="congrats-chest-glow" aria-hidden="true"></div>
+            <span class="chest-sparkle sp-1" aria-hidden="true">✦</span>
+            <span class="chest-sparkle sp-2" aria-hidden="true">★</span>
+            <span class="chest-sparkle sp-3" aria-hidden="true">✦</span>
+            <span class="chest-sparkle sp-4" aria-hidden="true">✧</span>
+            <img
+              src="assets/sprites/treasure_chest_open.png"
+              alt="Open Treasure Chest"
+              class="congrats-chest-img"
+            >
+          </div>
+
+          <div class="congrats-rewards-pill" id="congrats-rewards-pill">
+            <span class="congrats-reward-item" id="ftue-coin-chip">
+              <span class="coin-icon small" aria-hidden="true"></span>
+              <span id="ftue-reward-coins">+50</span>
+            </span>
+            <span class="congrats-reward-divider" id="ftue-reward-divider" aria-hidden="true"></span>
+            <span class="congrats-reward-item" id="ftue-gem-chip">
+              <span class="gem-icon small" aria-hidden="true"></span>
+              <span id="ftue-reward-gems">+10</span>
+            </span>
+          </div>
+
+          <p id="congrats-note" class="ftue-unlock-note">Level 2 &amp; the Home Screen are now unlocked!</p>
+
+          <button id="btn-ftue-next" class="btn-cozy ftue-next-btn" type="button">
+            NEXT &rarr;
+          </button>
+
+          <div id="congrats-extra-actions" class="congrats-extra-actions" hidden>
+            <button id="btn-congrats-double" class="congrats-double-btn" type="button">
+              DOUBLE COINS 🎬 <span id="congrats-double-amt">(+50)</span>
+            </button>
+            <button id="btn-congrats-menu" class="text-link-btn congrats-menu-link" type="button">
+              Back to Menu
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== CHAPTER COMPLETE POPUP (ALL CHAPTERS) ======================== -->
+      <div id="modal-chapter-complete" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Chapter Complete">
+        <div class="modal-card chapter-complete-card">
+          <div class="chapter-complete-rays" aria-hidden="true"></div>
+          <div id="chapter-ribbon-pill" class="chapter-ribbon-pill">CHAPTER 1 MASTERED</div>
+          <div class="stars-row chapter-stars-row">
+            <span class="star-ico">★</span>
+            <span class="star-ico star-big">★</span>
+            <span class="star-ico">★</span>
+          </div>
+          <img src="assets/sprites/bear_party.png" alt="Celebrating Baby Bear" class="party-bear-peek chapter-bear">
+
+          <h2 class="chapter-complete-heading">CONGRATULATIONS!</h2>
+          <p id="chapter-complete-msg" class="chapter-complete-msg">
+            Congratulations! You have successfully completed Chapter 1!
+          </p>
+
+          <div class="chapter-reward-pills">
+            <span class="reward-chip coin-chip">
+              <span class="coin-icon small" aria-hidden="true"></span>
+              <span id="chapter-reward-coins">+50 Coins</span>
+            </span>
+            <span class="reward-chip gem-chip">
+              <span class="gem-icon small" aria-hidden="true"></span>
+              <span id="chapter-reward-gems">+10 Gems</span>
+            </span>
+          </div>
+
+          <p id="chapter-unlock-note" class="chapter-unlock-note">Chapter 2 (8×8 Grid) is now unlocked on your journey!</p>
+
+          <button id="btn-chapter-next" class="btn-cozy btn-emerald chapter-next-btn" type="button">
+            NEXT →
+          </button>
+          <button id="btn-chapter-menu" class="text-link-btn chapter-menu-link" type="button">Back to Menu</button>
+        </div>
+      </div>
+
+      <!-- ======================== DAILY STREAK & REWARDS MODAL ======================== -->
+      <div id="modal-daily" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Daily Streak and Rewards">
+        <div class="modal-card daily-card">
+          <div class="modal-ribbon daily-ribbon">
+            <span>🔥 DAILY STREAK</span>
+          </div>
+          <button class="modal-close-x" data-close-modal="modal-daily" aria-label="Close">×</button>
+
+          <div class="daily-streak-hero">
+            <div class="daily-streak-badge">
+              <span class="daily-flame-big" aria-hidden="true">🔥</span>
+              <span id="daily-modal-streak" class="daily-streak-num">0</span>
+              <span class="daily-streak-unit">DAY STREAK</span>
+            </div>
+            <p class="daily-goal-sub">Complete <strong>5 levels</strong> today to grow your streak and unlock your daily chest!</p>
+          </div>
+
+          <div class="daily-progress-box">
+            <div class="daily-progress-head">
+              <span>Today&rsquo;s Progress</span>
+              <strong id="daily-modal-count">0 / 5 Levels</strong>
+            </div>
+            <div class="daily-steps-track" id="daily-steps-track" aria-hidden="true">
+              <span class="daily-step">1</span>
+              <span class="daily-step">2</span>
+              <span class="daily-step">3</span>
+              <span class="daily-step">4</span>
+              <span class="daily-step">5</span>
+            </div>
+          </div>
+
+          <div class="daily-reward-box">
+            <div class="daily-reward-label">DAILY CHEST REWARD</div>
+            <div class="daily-reward-items">
+              <span class="reward-chip coin-chip">
+                <span class="coin-icon small" aria-hidden="true"></span>
+                <span id="daily-reward-coins">+50 Coins</span>
+              </span>
+              <span class="reward-chip gem-chip">
+                <span class="gem-icon small" aria-hidden="true"></span>
+                <span id="daily-reward-gems">+10 Gems</span>
+              </span>
+            </div>
+            <button id="btn-claim-daily" class="btn-cozy btn-gold daily-claim-btn" disabled>
+              Complete 5 Levels to Claim
+            </button>
+          </div>
+
+          <div class="daily-ad-section">
+            <div class="daily-ad-title">FREE BONUS REWARDS</div>
+            <div class="daily-ad-grid">
+              <button id="btn-daily-ad-coins" class="ad-reward-tile coin-tile" type="button">
+                <span class="coin-icon small" aria-hidden="true"></span>
+                <span class="ad-tile-amt">+50 Coins</span>
+                <span class="ad-tile-tag">Watch Ad 🎬</span>
+              </button>
+              <button id="btn-daily-ad-gems" class="ad-reward-tile gem-tile" type="button">
+                <span class="gem-icon small" aria-hidden="true"></span>
+                <span class="ad-tile-amt">+15 Gems</span>
+                <span class="ad-tile-tag">Watch Ad 🎬</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== FULL-SCREEN SHOP SCREEN ======================== -->
+      <section id="screen-shop" class="screen screen-shop" aria-label="WordSpin Shop">
+        <header class="shop-screen-header">
+          <button id="shop-back-btn" class="icon-pill-btn shop-back-btn" type="button" aria-label="Back">
+            <svg viewBox="0 0 24 24" class="ui-svg-icon"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+          <div class="shop-title-wrap">
+            <h2>SHOP</h2>
+            <span class="shop-subtitle">Cosy Boosts &amp; Free Rewards</span>
+          </div>
+          <div class="shop-currency-pills">
+            <div class="shop-bal-pill coin-chip">
+              <span class="coin-icon tiny" aria-hidden="true"></span>
+              <span id="shop-coins-val">120</span>
+            </div>
+            <div class="shop-bal-pill gem-chip">
+              <span class="gem-icon tiny" aria-hidden="true"></span>
+              <span id="shop-gems-val">20</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="shop-screen-scroll">
+          <!-- Featured Ad-Free Hero Banner ($1.99) -->
+          <div class="shop-featured-card">
+            <span class="shop-best-badge">BEST VALUE</span>
+            <div class="shop-featured-body">
+              <div class="shop-featured-icon" aria-hidden="true">✨</div>
+              <div class="shop-featured-copy">
+                <h3>Remove Ads</h3>
+                <p>Play uninterrupted forever — removes all sponsor breaks between levels!</p>
+              </div>
+            </div>
+            <button id="btn-remove-ads" class="shop-featured-cta" type="button">
+              <span class="adfree-check-ico" aria-hidden="true">✓</span>
+              <span id="remove-ads-label">$1.99</span>
+            </button>
+          </div>
+
+          <!-- Section 1: Watch Ad Free Rewards -->
+          <div class="shop-section-head">
+            <span class="shop-sec-title">🎬 FREE WATCH AD REWARDS</span>
+            <span class="shop-sec-tag">Unlimited Daily</span>
+          </div>
+          <div class="shop-ad-grid">
+            <div class="shop-ad-card is-coins">
+              <div class="shop-ad-icon-wrap">
+                <span class="coin-icon" aria-hidden="true"></span>
+              </div>
+              <div class="shop-ad-amt">+50</div>
+              <div class="shop-ad-lbl">Gold Coins</div>
+              <button id="btn-shop-ad-coins" class="shop-ad-cta btn-gold-mini" type="button">Watch Ad 🎬</button>
+            </div>
+
+            <div class="shop-ad-card is-gems">
+              <div class="shop-ad-icon-wrap">
+                <span class="gem-icon" aria-hidden="true"></span>
+              </div>
+              <div class="shop-ad-amt">+15</div>
+              <div class="shop-ad-lbl">Red Gems</div>
+              <button id="btn-shop-ad-gems" class="shop-ad-cta btn-gem-mini" type="button">Watch Ad 🎬</button>
+            </div>
+
+            <div class="shop-ad-card is-spins">
+              <div class="shop-ad-icon-wrap">
+                <span class="shop-spin-emoji" aria-hidden="true">🎡</span>
+              </div>
+              <div class="shop-ad-amt">+1</div>
+              <div class="shop-ad-lbl">Bonus Spin</div>
+              <button id="btn-shop-ad-spin" class="shop-ad-cta btn-sky-mini" type="button">Watch Ad 🎬</button>
+            </div>
+          </div>
+
+          <!-- Section 2: Pastel Blue Mystery Gift Packs ($0.99 & $1.99) -->
+          <div class="shop-section-head">
+            <span class="shop-sec-title">🎁 MYSTERY GIFT PACKS</span>
+            <span class="shop-sec-tag">Open Anytime</span>
+          </div>
+          <div class="shop-bundles-grid shop-mystery-grid">
+            <div class="shop-bundle-card bundle-emerald">
+              <img src="assets/sprites/gift_box_pastel_blue_closed.png" alt="" class="shop-gift-thumb">
+              <div class="shop-bundle-name">1 Mystery Gift</div>
+              <div class="shop-bundle-amt">Open 1 Pastel Blue Box</div>
+              <button class="shop-buy-btn btn-emerald-mini" data-shop-pack="mystery_gift_1" type="button">$0.99</button>
+            </div>
+
+            <div class="shop-bundle-card bundle-emerald is-popular">
+              <span class="bundle-pill-tag tag-emerald">2× VALUE</span>
+              <img src="assets/sprites/gift_box_pastel_blue_closed.png" alt="" class="shop-gift-thumb">
+              <div class="shop-bundle-name">2 Mystery Gifts</div>
+              <div class="shop-bundle-amt">Open 2 Pastel Blue Boxes</div>
+              <button class="shop-buy-btn btn-emerald-mini" data-shop-pack="mystery_gift_2" type="button">$1.99</button>
+            </div>
+          </div>
+
+          <!-- Section 3: Gold Coin & Red Gem Bundles -->
+          <div class="shop-section-head">
+            <span class="shop-sec-title">🪙 COIN &amp; GEM BUNDLES</span>
+            <span class="shop-sec-tag">Instant Top-Up</span>
+          </div>
+          <div class="shop-bundles-grid">
+            <div class="shop-bundle-card bundle-coins">
+              <div class="shop-bundle-ico" aria-hidden="true">🪙</div>
+              <div class="shop-bundle-name">Coin Pouch</div>
+              <div class="shop-bundle-amt">+250 Gold Coins</div>
+              <button class="shop-buy-btn btn-gold-mini" data-shop-pack="coins_250" type="button">$0.99</button>
+            </div>
+
+            <div class="shop-bundle-card bundle-coins is-popular">
+              <span class="bundle-pill-tag">POPULAR</span>
+              <div class="shop-bundle-ico" aria-hidden="true">💰</div>
+              <div class="shop-bundle-name">Coin Chest</div>
+              <div class="shop-bundle-amt">+750 Gold Coins</div>
+              <button class="shop-buy-btn btn-gold-mini" data-shop-pack="coins_750" type="button">$2.49</button>
+            </div>
+
+            <div class="shop-bundle-card bundle-gems">
+              <div class="shop-bundle-ico" aria-hidden="true">💎</div>
+              <div class="shop-bundle-name">Gem Satchel</div>
+              <div class="shop-bundle-amt">+60 Red Gems</div>
+              <button class="shop-buy-btn btn-gem-mini" data-shop-pack="gems_60" type="button">$0.99</button>
+            </div>
+
+            <div class="shop-bundle-card bundle-gems is-popular">
+              <span class="bundle-pill-tag tag-ruby">BEST</span>
+              <div class="shop-bundle-ico" aria-hidden="true">👑</div>
+              <div class="shop-bundle-name">Gem Vault</div>
+              <div class="shop-bundle-amt">+200 Red Gems</div>
+              <button class="shop-buy-btn btn-gem-mini" data-shop-pack="gems_200" type="button">$2.99</button>
+            </div>
+          </div>
+
+          <!-- Section 4: Power-Up & Hint Packs -->
+          <div class="shop-section-head">
+            <span class="shop-sec-title">💡 HINT &amp; POWER-UP PACKS</span>
+            <span id="shop-free-hints-tag" class="shop-sec-tag">3 Free Hints Owned</span>
+          </div>
+          <div class="shop-powerup-list">
+            <div class="shop-powerup-row is-hint-bundle">
+              <div class="shop-pu-ico" aria-hidden="true">💡</div>
+              <div class="shop-pu-copy">
+                <div class="shop-pu-title">Coins, Gems &amp; 3 Free Hints</div>
+                <div class="shop-pu-desc">+300 Coins &bull; +60 Gems &bull; 3 Free Hints (No Ad!)</div>
+              </div>
+              <button class="shop-buy-btn btn-gold-mini" data-shop-pack="hint_bundle_299" type="button">$2.99</button>
+            </div>
+
+            <div class="shop-powerup-row is-starter">
+              <div class="shop-pu-ico" aria-hidden="true">🎁</div>
+              <div class="shop-pu-copy">
+                <div class="shop-pu-title">Cosy Starter Bundle</div>
+                <div class="shop-pu-desc">+300 Coins &bull; +50 Gems &bull; +2 Bonus Spins</div>
+              </div>
+              <button class="shop-buy-btn btn-mint-mini" data-shop-pack="starter_bundle" type="button">$1.99</button>
+            </div>
+
+            <div class="shop-powerup-row">
+              <div class="shop-pu-ico" aria-hidden="true">💎</div>
+              <div class="shop-pu-copy">
+                <div class="shop-pu-title">Zap Pack (+20 Red Gems)</div>
+                <div class="shop-pu-desc">Exchange Gold Coins for 2 Zap Decoys</div>
+              </div>
+              <button class="shop-buy-btn btn-coin-spend" data-shop-pack="exchange_gems" type="button">120 🪙</button>
+            </div>
+
+            <div class="shop-powerup-row">
+              <div class="shop-pu-ico" aria-hidden="true">🎡</div>
+              <div class="shop-pu-copy">
+                <div class="shop-pu-title">Lucky Spin Ticket (+1 Spin)</div>
+                <div class="shop-pu-desc">Exchange Gold Coins for an extra Spin</div>
+              </div>
+              <button class="shop-buy-btn btn-coin-spend" data-shop-pack="exchange_spin" type="button">100 🪙</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== ACTIVITIES HUB MODAL ======================== -->
+      <div id="modal-activities" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Activities">
+        <div class="modal-card activities-card">
+          <div class="modal-ribbon activities-ribbon">
+            <span>✨ ACTIVITIES</span>
+          </div>
+          <button class="modal-close-x" data-close-modal="modal-activities" aria-label="Close">×</button>
+
+          <p class="activities-intro">Daily bonuses, lucky spins, mystery themes &amp; challenges in one cosy place.</p>
+
+          <div class="activities-list">
+            <!-- 1. Mystery Theme (Separate Category) -->
+            <button id="btn-activities-mystery-theme" class="activity-row-card act-mystery" type="button" aria-label="Mystery Theme Mode">
+              <span class="act-icon-wrap" aria-hidden="true">🌌</span>
+              <span class="act-copy">
+                <span class="act-title">Mystery Theme</span>
+                <span id="activities-mystery-sub" class="act-sub">Separate Enchanted Mode • 8×8</span>
+              </span>
+              <span class="act-cta-pill">PLAY →</span>
+            </button>
+
+            <!-- 2. Lucky Spin Wheel -->
+            <button id="btn-spin-wheel" class="activity-row-card act-spin" type="button" aria-label="Lucky Spin Wheel">
+              <span id="spin-wheel-dot" class="act-badge-dot"></span>
+              <span class="act-icon-wrap" aria-hidden="true">🎡</span>
+              <span class="act-copy">
+                <span class="act-title">Lucky Spin Wheel</span>
+                <span id="spin-wheel-sub" class="act-sub">1 Free Spin!</span>
+              </span>
+              <span class="act-cta-pill">SPIN →</span>
+            </button>
+
+            <!-- 3. Daily Mystery Gift (Pick 1 of 3) -->
+            <button id="btn-mystery-gift" class="activity-row-card act-gift" type="button" aria-label="Daily Mystery Gift">
+              <span id="mystery-gift-dot" class="act-badge-dot"></span>
+              <span class="act-icon-wrap" aria-hidden="true">🎁</span>
+              <span class="act-copy">
+                <span class="act-title">Mystery Gift</span>
+                <span id="mystery-gift-sub" class="act-sub">Pick 1 of 3 pastel blue boxes</span>
+              </span>
+              <span class="act-cta-pill">OPEN →</span>
+            </button>
+
+            <!-- 4. Daily Streak & 5-Level Goal -->
+            <button id="btn-daily-streak" class="activity-row-card act-streak" type="button" aria-label="Daily Streak and 5-Level Goal">
+              <span id="home-daily-tag" class="act-claim-pill" hidden>🎁 Claim!</span>
+              <span class="act-icon-wrap" aria-hidden="true">🔥</span>
+              <span class="act-copy">
+                <span class="act-title">Daily Streak &amp; Goal</span>
+                <span class="act-sub">
+                  <span id="home-streak-label">Streak: 0</span> &bull; <span id="home-daily-label">Daily: 0/5</span>
+                </span>
+              </span>
+              <span class="act-cta-pill">VIEW →</span>
+            </button>
+
+            <!-- 5. Daily Puzzle Challenge -->
+            <button id="btn-activities-daily" class="activity-row-card act-daily is-locked" type="button" aria-label="Daily Puzzle Challenge">
+              <span id="activities-daily-dot" class="act-badge-dot" hidden></span>
+              <span id="daily-challenge-ico" class="act-icon-wrap" aria-hidden="true">🔒</span>
+              <span class="act-copy">
+                <span class="act-title">Daily Puzzle Challenge</span>
+                <span id="daily-challenge-sub" class="act-sub">Unlocks Lv. 10</span>
+              </span>
+              <span class="act-cta-pill">PLAY →</span>
+            </button>
+          </div>
+
+          <button class="btn-cozy btn-peach modal-bottom-btn" data-close-modal="modal-activities">CLOSE</button>
+        </div>
+      </div>
+
+      <!-- ======================== MY STATS MODAL ======================== -->
+      <div id="modal-stats" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="My Stats">
+        <div class="modal-card stats-card">
+          <div class="modal-ribbon stats-ribbon">
+            <span>📊 MY STATS</span>
+          </div>
+          <button class="modal-close-x" data-close-modal="modal-stats" aria-label="Close">×</button>
+
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <span class="stat-val" id="stat-levels-unlocked">1 / 1,000</span>
+              <span class="stat-lbl">Levels Unlocked</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-val" id="stat-total-stars">★ 0</span>
+              <span class="stat-lbl">Stars Earned</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-val" id="stat-daily-streak">🔥 0</span>
+              <span class="stat-lbl">Day Streak</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-val" id="stat-words-found">0</span>
+              <span class="stat-lbl">Words Found</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-val" id="stat-themes-explored">0 / 1,244</span>
+              <span class="stat-lbl">Themes Played</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-val" id="stat-current-chapter">Chapter 1</span>
+              <span class="stat-lbl">Current Chapter</span>
+            </div>
+          </div>
+
+          <button id="btn-stats-map" class="btn-cozy btn-gold stats-map-btn" type="button">🗺️ BROWSE LEVEL MAP (1–1,000)</button>
+          <button class="btn-cozy btn-peach modal-bottom-btn" data-close-modal="modal-stats">CLOSE</button>
+        </div>
+      </div>
+
+      <!-- ======================== POWER-UP CHOICE MODAL (HINT / ZAP) ======================== -->
+      <div id="modal-powerup" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Use Power-Up">
+        <div class="modal-card powerup-card">
+          <div class="modal-ribbon">
+            <span id="powerup-modal-title">USE HINT</span>
+          </div>
+          <button class="modal-close-x" data-close-modal="modal-powerup" aria-label="Close">×</button>
+
+          <p id="powerup-modal-desc" class="powerup-desc">Spotlight a starting letter for your target word.</p>
+          <div id="powerup-modal-uses" class="powerup-uses-pill">3 / 3 left this level</div>
+
+          <div class="powerup-choice-stack">
+            <button id="btn-powerup-free-hint" class="btn-cozy btn-emerald" type="button" hidden>
+              <span>💡 Use Free Hint (<span id="powerup-free-hint-count">3</span> left • No Ad)</span>
+            </button>
+            <button id="btn-powerup-currency" class="btn-cozy btn-gold" type="button">
+              <span id="powerup-currency-icon" class="coin-icon small" aria-hidden="true"></span>
+              <span id="powerup-currency-label">Use 20 Gold Coins</span>
+            </button>
+            <button id="btn-powerup-ad" class="btn-cozy btn-sky-cozy" type="button">
+              <span>Watch Ad 🎬 (Free)</span>
+            </button>
+          </div>
+
+          <button id="btn-powerup-get-more" class="text-link-btn powerup-more-link" type="button">
+            Need more Hints, Coins or Gems? Visit Shop +
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================== SPIN WHEEL MODAL ======================== -->
+      <div id="modal-spin" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Spin Wheel">
+        <div class="modal-card spin-card">
+          <div class="modal-ribbon spin-ribbon">
+            <span>🎡 LUCKY SPIN WHEEL</span>
+          </div>
+          <button class="modal-close-x" data-close-modal="modal-spin" aria-label="Close">×</button>
+
+          <p id="spin-status-sub" class="spin-status-sub">1 Free Daily Spin ready!</p>
+
+          <div class="spin-wheel-stage">
+            <div class="spin-pointer" aria-hidden="true">▼</div>
+            <div id="spin-wheel-rotor" class="spin-wheel-rotor">
+              <svg id="spin-wheel-svg" class="spin-wheel-svg" viewBox="0 0 260 260" aria-hidden="true"></svg>
+            </div>
+            <div class="spin-hub" aria-hidden="true">★</div>
+          </div>
+
+          <div id="spin-result-banner" class="spin-result-banner" hidden>
+            <span id="spin-result-ico" class="spin-result-ico">🎉</span>
+            <div class="spin-result-copy">
+              <strong id="spin-result-title">50 Gold Coins!</strong>
+              <span id="spin-result-desc">Added to your cosy pouch.</span>
+            </div>
+          </div>
+
+          <div class="spin-actions-stack">
+            <button id="btn-spin-now" class="btn-cozy btn-gold" type="button">
+              🎡 SPIN FREE!
+            </button>
+            <button id="btn-spin-ad" class="btn-cozy btn-sky-cozy" type="button">
+              Watch Ad 🎬 (+1 Spin)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== FULL-SCREEN PASTEL BLUE MYSTERY GIFT ROOM ======================== -->
+      <section id="screen-gift-room" class="screen screen-gift-room" aria-label="Mystery Gift Room">
+        <!-- Serene Pastel Blue Luxury Room Backdrop -->
+        <div class="gift-room-stage-bg" aria-hidden="true">
+          <img src="assets/backgrounds/bg_gift_room_pastel_blue.png" alt="" class="gift-room-bg-img">
+          <div class="gift-room-vignette"></div>
+          <div class="gift-room-spotlight"></div>
+          <div class="gift-room-floor"></div>
+          <div class="gift-room-motes">
+            <span class="room-mote m1"></span>
+            <span class="room-mote m2"></span>
+            <span class="room-mote m3"></span>
+            <span class="room-mote m4"></span>
+            <span class="room-mote m5"></span>
+            <span class="room-mote m6"></span>
+            <span class="room-mote m7"></span>
+            <span class="room-mote m8"></span>
+          </div>
+        </div>
+
+        <!-- Burst Flash Overlay -->
+        <div id="gift-burst-flash" class="gift-burst-flash" aria-hidden="true"></div>
+
+        <!-- Room Top Header -->
+        <header class="gift-room-header">
+          <button id="gift-room-back-btn" class="icon-pill-btn gift-room-back-btn" type="button" aria-label="Leave Gift Room">
+            <svg viewBox="0 0 24 24" class="ui-svg-icon"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+          <div class="gift-room-title-wrap">
+            <h2>MYSTERY GIFT</h2>
+            <span id="gift-room-badge" class="gift-room-badge">PASTEL BLUE ROOM</span>
+          </div>
+          <div class="shop-currency-pills">
+            <div class="shop-bal-pill coin-chip">
+              <span class="coin-icon tiny" aria-hidden="true"></span>
+              <span id="gift-coins-val">120</span>
+            </div>
+            <div class="shop-bal-pill gem-chip">
+              <span class="gem-icon tiny" aria-hidden="true"></span>
+              <span id="gift-gems-val">20</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Center Stage Content -->
+        <div class="gift-room-center">
+          <p id="gift-modal-sub" class="gift-room-sub">Pick 1 of the 3 pastel blue boxes to reveal today&rsquo;s surprise reward!</p>
+
+          <!-- Floating Pop-Out Reward Showcase (pops up dramatically when chosen box bursts) -->
+          <div id="gift-reward-showcase" class="gift-reward-showcase" hidden aria-live="polite">
+            <div class="gift-reward-rays" aria-hidden="true"></div>
+            <div id="gift-reward-emblem" class="gift-reward-emblem">🪙</div>
+            <div id="gift-result-title" class="gift-reward-title">+50 Gold Coins!</div>
+            <div id="gift-result-desc" class="gift-reward-desc">Added to your cosy pouch!</div>
+          </div>
+
+          <!-- 3 Interactive Pastel Blue Gift Boxes with Soft Floor Reflections -->
+          <div id="gift-boxes-row" class="gift-room-boxes-row">
+            <button class="room-gift-btn box-emerald" data-box-index="0" type="button" aria-label="Pastel Blue Mystery Gift Box 1">
+              <span class="room-box-aura" aria-hidden="true"></span>
+              <span class="room-box-wrap">
+                <span class="room-box-gloss-sheen" aria-hidden="true"></span>
+                <img src="assets/sprites/gift_box_pastel_blue_closed.png" alt="" class="room-box-img img-closed">
+                <img src="assets/sprites/gift_box_pastel_blue_open.png" alt="" class="room-box-img img-open">
+                <span class="room-box-mini-reward" hidden></span>
+              </span>
+              <span class="room-box-reflection" aria-hidden="true">
+                <img src="assets/sprites/gift_box_pastel_blue_closed.png" alt="" class="room-box-refl-img">
+              </span>
+              <span class="room-pedestal" aria-hidden="true"></span>
+            </button>
+
+            <button class="room-gift-btn box-emerald box-center" data-box-index="1" type="button" aria-label="Pastel Blue Mystery Gift Box 2">
+              <span class="room-box-aura" aria-hidden="true"></span>
+              <span class="room-box-wrap">
+                <span class="room-box-gloss-sheen" aria-hidden="true"></span>
+                <img src="assets/sprites/gift_box_pastel_blue_closed.png" alt="" class="room-box-img img-closed">
+                <img src="assets/sprites/gift_box_pastel_blue_open.png" alt="" class="room-box-img img-open">
+                <span class="room-box-mini-reward" hidden></span>
+              </span>
+              <span class="room-box-reflection" aria-hidden="true">
+                <img src="assets/sprites/gift_box_pastel_blue_closed.png" alt="" class="room-box-refl-img">
+              </span>
+              <span class="room-pedestal" aria-hidden="true"></span>
+            </button>
+
+            <button class="room-gift-btn box-emerald" data-box-index="2" type="button" aria-label="Pastel Blue Mystery Gift Box 3">
+              <span class="room-box-aura" aria-hidden="true"></span>
+              <span class="room-box-wrap">
+                <span class="room-box-gloss-sheen" aria-hidden="true"></span>
+                <img src="assets/sprites/gift_box_pastel_blue_closed.png" alt="" class="room-box-img img-closed">
+                <img src="assets/sprites/gift_box_pastel_blue_open.png" alt="" class="room-box-img img-open">
+                <span class="room-box-mini-reward" hidden></span>
+              </span>
+              <span class="room-box-reflection" aria-hidden="true">
+                <img src="assets/sprites/gift_box_pastel_blue_closed.png" alt="" class="room-box-refl-img">
+              </span>
+              <span class="room-pedestal" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Room Bottom Action + Buy Extra Mystery Gifts ($0.99 / $1.99) -->
+        <footer class="gift-room-footer">
+          <button id="btn-gift-collect" class="btn-cozy btn-emerald gift-collect-btn" type="button" hidden>
+            COLLECT &amp; CONTINUE ✨
+          </button>
+          <div id="gift-room-shop-bar" class="gift-room-shop-bar">
+            <button class="gift-pack-btn" data-gift-pack="mystery_gift_1" type="button">
+              <span class="gift-pack-label">🎁 1 Mystery Gift</span>
+              <span class="gift-pack-price">$0.99</span>
+            </button>
+            <button class="gift-pack-btn is-gold-pack" data-gift-pack="mystery_gift_2" type="button">
+              <span class="gift-pack-label">🎁🎁 2 Mystery Gifts</span>
+              <span class="gift-pack-price">$1.99</span>
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ======================== SIMULATED AD MODAL ======================== -->
+      <div id="modal-ad" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+        <div class="modal-card ad-card">
+          <div class="ad-badge">AD PREVIEW</div>
+          <h3 id="ad-title" class="ad-title">Cosy Reward Video</h3>
+          <p id="ad-desc" class="ad-desc">Watching short rewarded ad…</p>
+          <div class="ad-progress-track">
+            <div id="ad-progress-fill" class="ad-progress-fill"></div>
+          </div>
+          <button id="btn-ad-claim" class="btn-cozy btn-mint modal-bottom-btn" disabled>Please wait…</button>
+        </div>
+      </div>
+
+      <!-- ======================== FIRST-START INTERACTIVE TUTORIAL MODAL ======================== -->
+      <div id="modal-tutorial" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="How to Play Tutorial">
+        <div class="modal-card tutorial-card">
+          <div class="tutorial-header-row">
+            <span id="tutorial-step-badge" class="tutorial-step-badge">STEP 1 OF 5</span>
+            <button id="btn-tutorial-skip" class="tutorial-skip-btn" type="button">Skip</button>
+          </div>
+
+          <div id="tutorial-visual" class="tutorial-visual" aria-hidden="true"></div>
+
+          <h3 id="tutorial-title" class="tutorial-title">Welcome to WordSpin!</h3>
+          <p id="tutorial-desc" class="tutorial-desc"></p>
+          <div id="tutorial-chips" class="tutorial-chips"></div>
+
+          <div id="tutorial-dots" class="tutorial-dots" role="tablist" aria-label="Tutorial Steps">
+            <button class="tutorial-dot is-active" data-step="0" type="button" aria-label="Step 1"></button>
+            <button class="tutorial-dot" data-step="1" type="button" aria-label="Step 2"></button>
+            <button class="tutorial-dot" data-step="2" type="button" aria-label="Step 3"></button>
+            <button class="tutorial-dot" data-step="3" type="button" aria-label="Step 4"></button>
+            <button class="tutorial-dot" data-step="4" type="button" aria-label="Step 5"></button>
+          </div>
+
+          <div class="tutorial-nav-row">
+            <button id="btn-tutorial-prev" class="btn-cozy btn-peach tutorial-back-btn" type="button" hidden>← Back</button>
+            <button id="btn-tutorial-next" class="btn-cozy btn-mint tutorial-next-btn" type="button">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cozy Toast Notification -->
+      <div id="cozy-toast" class="cozy-toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="dist/bundle.js"></script>
+</body>
+</html>
